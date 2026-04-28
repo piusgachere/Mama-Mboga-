@@ -1,0 +1,808 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mama Mboga – Fresh From the Farm</title>
+
+    <!-- Google Fonts -->
+    <link
+      href=" https://github.com/piusgachere/Mama-Mboga
+    "
+      rel="stylesheet"
+    />
+
+    <!-- External Stylesheet -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ══════════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════════ -->
+    <nav>
+      <div class="nav-logo">Mama <span>Mboga</span></div>
+      <ul class="nav-links">
+        <li><a href="#vegetables">Vegetables</a></li>
+        <li><a href="#location">Our Location</a></li>
+        <li><a href="#delivery">Delivery</a></li>
+        <li><a href="#order">Order Now</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="nav-cart" onclick="scrollToOrder()">🛒 Order Now</button>
+    </nav>
+
+    <!-- ══════════════════════════════════════════
+     HERO SECTION
+══════════════════════════════════════════ -->
+    <section class="hero" id="home">
+      <div class="hero-pattern"></div>
+      <div class="hero-blob"></div>
+
+      <div class="hero-content">
+        <div class="hero-badge">🌿 Fresh · Local · Organic</div>
+        <h1>Farm-Fresh <em>Vegetables</em> Delivered to You</h1>
+        <p>
+          Get the freshest sukuma wiki, tomatoes, kale, and more delivered right
+          to your doorstep anywhere in Nairobi. Sourced daily from local farms.
+        </p>
+        <div class="hero-btns">
+          <a href="#vegetables" class="btn-primary">Shop Vegetables</a>
+          <a href="#delivery" class="btn-outline">Delivery Info</a>
+        </div>
+      </div>
+
+      <!-- Hero floating veg cards -->
+      <div class="hero-visual">
+        <div class="veg-card">
+          <span class="emoji">🥬</span>
+          <div class="name">Sukuma Wiki</div>
+          <div class="price">KES 30</div>
+        </div>
+        <div class="veg-card">
+          <span class="emoji">🍅</span>
+          <div class="name">Tomatoes</div>
+          <div class="price">KES 80</div>
+        </div>
+        <div class="veg-card">
+          <span class="emoji">🥦</span>
+          <div class="name">Broccoli</div>
+          <div class="price">KES 120</div>
+        </div>
+        <div class="veg-card">
+          <span class="emoji">🫑</span>
+          <div class="name">Capsicum</div>
+          <div class="price">KES 100</div>
+        </div>
+      </div>
+
+      <!-- Stats bar -->
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num">500+</span>
+          <span class="stat-label">Happy Customers</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">30+</span>
+          <span class="stat-label">Vegetable Varieties</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">Same Day</span>
+          <span class="stat-label">Delivery</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">100%</span>
+          <span class="stat-label">Farm Fresh</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+     DELIVERY BANNER
+══════════════════════════════════════════ -->
+    <div class="delivery-banner">
+      <div class="delivery-info">
+        <div class="delivery-icon">🛵</div>
+        <div class="delivery-text">
+          <h3>We Deliver Across Nairobi</h3>
+          <p>Mon – Sat · 7:00 AM – 6:00 PM · Minimum order KES 300</p>
+        </div>
+      </div>
+      <div class="delivery-zones">
+        <div class="zone-chip">📍 CBD · KES 80</div>
+        <div class="zone-chip">📍 Westlands · KES 100</div>
+        <div class="zone-chip">📍 Kasarani · KES 120</div>
+        <div class="zone-chip">📍 Karen · KES 150</div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+     VEGETABLES SECTION
+══════════════════════════════════════════ -->
+    <section class="veg-section" id="vegetables">
+      <div class="veg-header">
+        <div>
+          <div class="section-tag">🥦 In Stock Today</div>
+          <h2 class="section-title">Fresh Vegetables Available</h2>
+          <p class="section-sub">
+            All produce sourced fresh every morning from Wakulima Market and
+            local farms.
+          </p>
+        </div>
+        <div class="filter-tabs">
+          <button class="filter-tab active" onclick="filterVeg(this, 'all')">
+            All
+          </button>
+          <button class="filter-tab" onclick="filterVeg(this, 'leafy')">
+            Leafy Greens
+          </button>
+          <button class="filter-tab" onclick="filterVeg(this, 'fruit')">
+            Fruit Veg
+          </button>
+          <button class="filter-tab" onclick="filterVeg(this, 'root')">
+            Root Veg
+          </button>
+        </div>
+      </div>
+
+      <div class="veg-grid" id="vegGrid">
+        <!-- Sukuma Wiki -->
+        <div class="veg-item" data-cat="leafy">
+          <div class="veg-img bg1">
+            <span class="stock-badge in-stock">✔ In Stock</span>🥬
+          </div>
+          <div class="veg-body">
+            <div class="veg-name">Sukuma Wiki</div>
+            <div class="veg-origin">Kale · Kiambu Farms</div>
+            <div class="veg-footer">
+              <div>
+                <span class="veg-price">KES 30</span>
+                <span class="veg-unit">/ bunch</span>
+              </div>
+              <button class="add-btn" onclick="addToCart('Sukuma Wiki', 30)">
+                +
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tomatoes -->
+        <div class="veg-item" data-cat="fruit">
+          <div class="veg-img bg2">
+            <span class="stock-badge in-stock">✔ In Stock</span>🍅
+          </div>
+          <div class="veg-body">
+            <div class="veg-name">Tomatoes</div>
+            <div class="veg-origin">Mkulima Type · Meru</div>
+            <div class="veg-footer">
+              <div>
+                <span class="veg-price">KES 80</span>
+                <span class="veg-unit">/ kg</span>
+              </div>
+              <button class="add-btn" onclick="addToCart('Tomatoes', 80)">
+                +
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Spinach -->
+        <div class="veg-item" data-cat="leafy">
+          <div class="veg-img bg3">
+            <span class="stock-badge in-stock">✔ In Stock</span>🌿
+          </div>
+          <div class="veg-body">
+            <div class="veg-name">Spinach</div>
+            <div class="veg-origin">Spinach · Nakuru</div>
+            <div class="veg-footer">
+              <div>
+                <span class="veg-price">KES 40</span>
+                <span class="veg-unit">/ bunch</span>
+              </div>
+              <button class="add-btn" onclick="addToCart('Spinach', 40)">
+                +
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Capsicum -->
+        <div class="veg-item" data-cat="fruit">
+          <div class="veg-img bg4">
+            <span class="stock-badge in-stock">✔ In Stock</span>🫑
+          </div>
+          <div class="veg-body">
+            <div class="veg-name">Capsicum</div>
+            <div class="veg-origin">Mixed Colors · Thika</div>
+            <div class="veg-footer">
+              <div>
+                <span class="veg-price">KES 100</span>
+                <span class="veg-unit">/ kg</span>
+              </div>
+              <button class="add-btn" onclick="addToCart('Capsicum', 100)">
+                +
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Broccoli -->
+        <div class="veg-item" data-cat="leafy">
+          <div class="veg-img bg1">
+            <span class="stock-badge in-stock">✔ In Stock</span>🥦
+          </div>
+          <div class="veg-body">
+            <div class="veg-name">Broccoli</div>
+            <div class="veg-origin">Premium · Limuru</div>
+            <div class="veg-footer">
+              <div>
+                <span class="veg-price">KES 120</span>
+                <span class="veg-unit">/ head</span>
+              </div>
+              <button class="add-btn" onclick="addToCart('Broccoli', 120)">
+                +
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carrots -->
+        <div class="veg-item" data-cat="root">
+          <div class="veg-img bg2">
+            <span class="stock-badge in-stock">✔ In Stock</span>🥕
+          </div>
+          <div class="veg-body">
+            <div class="veg-name">Carrots</div>
+            <div class="veg-origin">Nantes · Kinangop</div>
+            <div class="veg-footer">
+              <div>
+                <span class="veg-price">KES 60</span>
+                <span class="veg-unit">/ kg</span>
+              </div>
+              <button class="add-btn" onclick="addToCart('Carrots', 60)">
+                +
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Onions -->
+        <div class="veg-item" data-cat="root">
+          <div class="veg-img bg5">
+            <span class="stock-badge low-stock">⚡ Low Stock</span>🧅
+          </div>
+          <div class="veg-body">
+            <div class="veg-name">Onions</div>
+            <div class="veg-origin">Red · Kajiado</div>
+            <div class="veg-footer">
+              <div>
+                <span class="veg-price">KES 90</span>
+                <span class="veg-unit">/ kg</span>
+              </div>
+              <button class="add-btn" onclick="addToCart('Onions', 90)">
+                +
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Aubergine -->
+        <div class="veg-item" data-cat="fruit">
+          <div class="veg-img bg6">
+            <span class="stock-badge in-stock">✔ In Stock</span>🍆
+          </div>
+          <div class="veg-body">
+            <div class="veg-name">Aubergine</div>
+            <div class="veg-origin">Brinjal · Machakos</div>
+            <div class="veg-footer">
+              <div>
+                <span class="veg-price">KES 70</span>
+                <span class="veg-unit">/ kg</span>
+              </div>
+              <button class="add-btn" onclick="addToCart('Aubergine', 70)">
+                +
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Terere -->
+        <div class="veg-item" data-cat="leafy">
+          <div class="veg-img bg3">
+            <span class="stock-badge in-stock">✔ In Stock</span>🥗
+          </div>
+          <div class="veg-body">
+            <div class="veg-name">Terere</div>
+            <div class="veg-origin">Amaranth Greens · Local</div>
+            <div class="veg-footer">
+              <div>
+                <span class="veg-price">KES 25</span>
+                <span class="veg-unit">/ bunch</span>
+              </div>
+              <button class="add-btn" onclick="addToCart('Terere', 25)">
+                +
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Potatoes -->
+        <div class="veg-item" data-cat="root">
+          <div class="veg-img bg2">
+            <span class="stock-badge in-stock">✔ In Stock</span>🥔
+          </div>
+          <div class="veg-body">
+            <div class="veg-name">Potatoes</div>
+            <div class="veg-origin">Shangi · Nyandarua</div>
+            <div class="veg-footer">
+              <div>
+                <span class="veg-price">KES 55</span>
+                <span class="veg-unit">/ kg</span>
+              </div>
+              <button class="add-btn" onclick="addToCart('Potatoes', 55)">
+                +
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sweet Corn -->
+        <div class="veg-item" data-cat="fruit">
+          <div class="veg-img bg4">
+            <span class="stock-badge in-stock">✔ In Stock</span>🌽
+          </div>
+          <div class="veg-body">
+            <div class="veg-name">Sweet Corn</div>
+            <div class="veg-origin">Yellow Sweet · Athi River</div>
+            <div class="veg-footer">
+              <div>
+                <span class="veg-price">KES 30</span>
+                <span class="veg-unit">/ cob</span>
+              </div>
+              <button class="add-btn" onclick="addToCart('Sweet Corn', 30)">
+                +
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Green Beans -->
+        <div class="veg-item" data-cat="leafy">
+          <div class="veg-img bg1">
+            <span class="stock-badge low-stock">⚡ Low Stock</span>🫛
+          </div>
+          <div class="veg-body">
+            <div class="veg-name">Green Beans</div>
+            <div class="veg-origin">French Beans · Naivasha</div>
+            <div class="veg-footer">
+              <div>
+                <span class="veg-price">KES 110</span>
+                <span class="veg-unit">/ kg</span>
+              </div>
+              <button class="add-btn" onclick="addToCart('Green Beans', 110)">
+                +
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- /.veg-grid -->
+    </section>
+
+    <!-- ══════════════════════════════════════════
+     LOCATION SECTION
+══════════════════════════════════════════ -->
+    <section class="location-section" id="location">
+      <div class="location-grid">
+        <!-- Left: Info -->
+        <div>
+          <div class="section-tag">📍 Find Us</div>
+          <h2 class="section-title">Our Location</h2>
+          <p class="section-sub">
+            Visit our stall or call us to place a direct order. We're open every
+            day except Sunday.
+          </p>
+
+          <div class="loc-details">
+            <div class="loc-row">
+              <div class="loc-icon">📍</div>
+              <div class="loc-text">
+                <h4>Physical Address</h4>
+                <p>
+                  Stall No. 14, Wakulima Market<br />Haile Selassie Avenue,
+                  Nairobi CBD
+                </p>
+              </div>
+            </div>
+            <div class="loc-row">
+              <div class="loc-icon">🕖</div>
+              <div class="loc-text">
+                <h4>Opening Hours</h4>
+                <p>Monday – Saturday: 6:00 AM – 7:00 PM<br />Sunday: Closed</p>
+              </div>
+            </div>
+            <div class="loc-row">
+              <div class="loc-icon">📞</div>
+              <div class="loc-text">
+                <h4>Contact Us</h4>
+                <p>
+                  +254 700 123 456 (WhatsApp &amp; Calls)<br />mamamboganbo@gmail.com
+                </p>
+              </div>
+            </div>
+            <div class="loc-row">
+              <div class="loc-icon">🚌</div>
+              <div class="loc-text">
+                <h4>Nearest Landmark</h4>
+                <p>
+                  Opposite Nairobi Railway Station<br />Near Bus Stop – Route
+                  23, 34, 46
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Illustrated Map -->
+        <div class="map-container">
+          <div class="map-bg">
+            <!-- Roads -->
+            <div class="map-road-h" style="top: 30%"></div>
+            <div class="map-road-h" style="top: 55%"></div>
+            <div class="map-road-h" style="top: 75%"></div>
+            <div class="map-road-v" style="left: 25%"></div>
+            <div class="map-road-v" style="left: 50%"></div>
+            <div class="map-road-v" style="left: 75%"></div>
+            <!-- City Blocks -->
+            <div
+              class="map-block"
+              style="top: 10%; left: 10%; width: 12%; height: 18%"
+            ></div>
+            <div
+              class="map-block"
+              style="top: 10%; left: 30%; width: 18%; height: 18%"
+            ></div>
+            <div
+              class="map-block"
+              style="top: 38%; left: 10%; width: 13%; height: 14%"
+            ></div>
+            <div
+              class="map-block"
+              style="top: 62%; left: 28%; width: 20%; height: 10%"
+            ></div>
+            <div
+              class="map-block"
+              style="top: 10%; left: 56%; width: 14%; height: 18%"
+            ></div>
+            <div
+              class="map-block"
+              style="top: 10%; left: 78%; width: 14%; height: 18%"
+            ></div>
+            <div
+              class="map-block"
+              style="top: 38%; left: 56%; width: 14%; height: 14%"
+            ></div>
+            <div
+              class="map-block"
+              style="top: 62%; left: 56%; width: 14%; height: 10%"
+            ></div>
+            <!-- Location Pin -->
+            <div class="map-pin">
+              <div class="pin-head"><span>🥬</span></div>
+              <div class="pin-shadow"></div>
+            </div>
+            <!-- Label -->
+            <div class="map-label">
+              <h4>📍 Mama Mboga Stall</h4>
+              <p>Wakulima Market, Nairobi CBD</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+     DELIVERY COST SECTION
+══════════════════════════════════════════ -->
+    <section class="delivery-section" id="delivery">
+      <div class="section-tag">🛵 Delivery Costs</div>
+      <h2 class="section-title">Delivery Zones &amp; Pricing</h2>
+      <p class="section-sub">
+        We cover all major Nairobi areas. Choose your zone and we'll bring
+        freshness to your door.
+      </p>
+
+      <div class="delivery-grid">
+        <div class="delivery-card">
+          <div class="zone">Zone 1</div>
+          <div class="area">CBD &amp; Surroundings</div>
+          <div class="areas-list">
+            Nairobi CBD, Ngara, Pangani, Eastleigh, Pumwani
+          </div>
+          <div class="cost-row">
+            <div class="cost">KES 80</div>
+            <div class="time">⏱ 30–60 min</div>
+          </div>
+        </div>
+
+        <div class="delivery-card">
+          <div class="zone">Zone 2</div>
+          <div class="area">Westlands &amp; Parklands</div>
+          <div class="areas-list">
+            Westlands, Parklands, Spring Valley, Lavington, Kileleshwa
+          </div>
+          <div class="cost-row">
+            <div class="cost">KES 100</div>
+            <div class="time">⏱ 45–75 min</div>
+          </div>
+        </div>
+
+        <div class="delivery-card">
+          <div class="zone">Zone 3</div>
+          <div class="area">Kasarani &amp; Roysambu</div>
+          <div class="areas-list">
+            Kasarani, Roysambu, Ruaraka, Zimmerman, Mwiki, Clay City
+          </div>
+          <div class="cost-row">
+            <div class="cost">KES 120</div>
+            <div class="time">⏱ 60–90 min</div>
+          </div>
+        </div>
+
+        <div class="delivery-card">
+          <div class="zone">Zone 4</div>
+          <div class="area">Karen &amp; Lang'ata</div>
+          <div class="areas-list">
+            Karen, Lang'ata, Hardy, Rongai, Galleria, South C &amp; B
+          </div>
+          <div class="cost-row">
+            <div class="cost">KES 150</div>
+            <div class="time">⏱ 60–90 min</div>
+          </div>
+        </div>
+
+        <div class="delivery-card">
+          <div class="zone">Zone 5</div>
+          <div class="area">Embakasi &amp; Juja Rd</div>
+          <div class="areas-list">
+            Embakasi, Utawala, Mihango, Donholm, Umoja, Kayole
+          </div>
+          <div class="cost-row">
+            <div class="cost">KES 130</div>
+            <div class="time">⏱ 60–90 min</div>
+          </div>
+        </div>
+
+        <div class="delivery-card">
+          <div class="zone">Zone 6</div>
+          <div class="area">Thika Road Corridor</div>
+          <div class="areas-list">
+            Kahawa West, Githurai, Ruiru, Juja, TRM Area
+          </div>
+          <div class="cost-row">
+            <div class="cost">KES 160</div>
+            <div class="time">⏱ 75–120 min</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+     HOW IT WORKS
+══════════════════════════════════════════ -->
+    <section class="how-section">
+      <div style="text-align: center; max-width: 600px; margin: 0 auto">
+        <div class="section-tag">⚡ Simple Process</div>
+        <h2 class="section-title">How It Works</h2>
+        <p class="section-sub">
+          Getting fresh vegetables delivered is just 4 easy steps away.
+        </p>
+      </div>
+      <div class="steps-grid">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Browse &amp; Pick</h3>
+          <p>
+            Browse our full stock of fresh vegetables, check availability and
+            prices.
+          </p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Place Your Order</h3>
+          <p>
+            Fill in your order form with your name, delivery address and
+            preferred vegetables.
+          </p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>We Confirm &amp; Pack</h3>
+          <p>
+            We call or WhatsApp to confirm your order then carefully pack your
+            fresh veggies.
+          </p>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <h3>Delivery to You</h3>
+          <p>
+            Our rider delivers your order fresh to your door. Pay on delivery –
+            cash or M-Pesa.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+     ORDER FORM
+══════════════════════════════════════════ -->
+    <section class="order-section" id="order">
+      <div class="order-grid">
+        <!-- Form -->
+        <div class="form-card">
+          <h3>🛒 Place Your Order</h3>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname">Full Name *</label>
+              <input type="text" id="fname" placeholder="e.g. Jane Wanjiku" />
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number *</label>
+              <input type="tel" id="phone" placeholder="e.g. 0712 345 678" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="address">Delivery Address *</label>
+            <input
+              type="text"
+              id="address"
+              placeholder="e.g. Westlands, Nairobi – near Shell petrol station"
+            />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="zone">Delivery Zone *</label>
+              <select id="zone" onchange="updateDelivery()">
+                <option value="">-- Select Zone --</option>
+                <option value="80">Zone 1 – CBD (KES 80)</option>
+                <option value="100">Zone 2 – Westlands (KES 100)</option>
+                <option value="120">Zone 3 – Kasarani (KES 120)</option>
+                <option value="150">Zone 4 – Karen (KES 150)</option>
+                <option value="130">Zone 5 – Embakasi (KES 130)</option>
+                <option value="160">Zone 6 – Thika Rd (KES 160)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="payment">Payment Method *</label>
+              <select id="payment">
+                <option value="">-- Select --</option>
+                <option>M-Pesa (on delivery)</option>
+                <option>Cash (on delivery)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="vegOrder">Vegetables &amp; Quantities</label>
+            <textarea
+              id="vegOrder"
+              placeholder="e.g. Sukuma Wiki x2 bunches, Tomatoes 1kg, Carrots 500g ..."
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="time">Preferred Delivery Time</label>
+            <select id="time">
+              <option>Morning (7 AM – 10 AM)</option>
+              <option>Late Morning (10 AM – 12 PM)</option>
+              <option>Afternoon (12 PM – 3 PM)</option>
+              <option>Evening (3 PM – 6 PM)</option>
+            </select>
+          </div>
+
+          <button class="submit-btn" onclick="placeOrder()">
+            ✅ Confirm Order
+          </button>
+        </div>
+
+        <!-- Summary & Help -->
+        <div>
+          <div class="order-summary">
+            <h3>📋 Order Summary</h3>
+            <div id="cartItems">
+              <div
+                style="
+                  color: rgba(255, 255, 255, 0.4);
+                  font-size: 0.9rem;
+                  text-align: center;
+                  padding: 20px 0;
+                "
+              >
+                No items yet. Click + on vegetables to add them.
+              </div>
+            </div>
+            <div class="summary-item">
+              <span>Subtotal</span>
+              <span id="subtotal">KES 0</span>
+            </div>
+            <div class="summary-item">
+              <span>Delivery Fee</span>
+              <span id="deliveryFee">KES —</span>
+            </div>
+            <div class="summary-total">
+              <span>Total</span>
+              <span class="total-price" id="totalPrice">KES 0</span>
+            </div>
+          </div>
+
+          <div class="help-box">
+            <h4>💬 Need Help?</h4>
+            <p>
+              Call or WhatsApp us on <strong>+254 794053886</strong><br />
+              Mon–Sat, 6 AM – 7 PM<br /><br />
+              <strong>M-Pesa Paybill:</strong> 522522 · Account: Your Name
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+    <footer id="contact">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">Mama <span>Mboga</span></div>
+          <p>
+            Bringing the freshest farm produce from Kenya's best farms to your
+            table every morning. Fresh, honest, and affordable.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#vegetables">Vegetables</a></li>
+            <li><a href="#location">Our Location</a></li>
+            <li><a href="#delivery">Delivery Info</a></li>
+            <li><a href="#order">Order Now</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Categories</h4>
+          <ul>
+            <li><a href="#">Leafy Greens</a></li>
+            <li><a href="#">Fruit Vegetables</a></li>
+            <li><a href="#">Root Vegetables</a></li>
+            <li><a href="#">Herbs &amp; Spices</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:+254794053886">📞 +254 794053886</a></li>
+            <li><a href="https://wa.me/254794053886">💬 WhatsApp</a></li>
+            <li><a href="#">📍 Wakulima Market, CBD</a></li>
+            <li><a href="#">✉ mamamboganbo@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2024 Mama Mboga. All rights reserved.</span>
+        <span>Made with 💚 in Nairobi</span>
+      </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">✅ <span id="toastMsg"></span></div>
+
+    <!-- External JavaScript -->
+    <script src="script.js"></script>
+  </body>
+</html>
